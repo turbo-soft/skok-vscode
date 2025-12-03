@@ -1,0 +1,90 @@
+{
+  "name": "skok",
+  "displayName": "Skok",
+  "description": "AceJump-style motion plugin with smart labels for fast text navigation",
+  "version": "0.0.1",
+  "publisher": "miro",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/turbo-soft/skok-vscode"
+  },
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "skok.activate",
+        "title": "Skok: Jump"
+      }
+    ],
+    "keybindings": [
+      { "command": "skok.activate", "key": "f", "when": "editorTextFocus && !skokActive && vim.mode == 'Normal'" },
+      { "command": "skok.escape", "key": "escape", "when": "editorTextFocus && skokActive" },
+      { "command": "skok.backspace", "key": "backspace", "when": "editorTextFocus && skokActive" },
+      { "command": "skok.char", "key": "a", "when": "editorTextFocus && skokActive", "args": { "char": "a" } },
+      { "command": "skok.char", "key": "b", "when": "editorTextFocus && skokActive", "args": { "char": "b" } },
+      { "command": "skok.char", "key": "c", "when": "editorTextFocus && skokActive", "args": { "char": "c" } },
+      { "command": "skok.char", "key": "d", "when": "editorTextFocus && skokActive", "args": { "char": "d" } },
+      { "command": "skok.char", "key": "e", "when": "editorTextFocus && skokActive", "args": { "char": "e" } },
+      { "command": "skok.char", "key": "f", "when": "editorTextFocus && skokActive", "args": { "char": "f" } },
+      { "command": "skok.char", "key": "g", "when": "editorTextFocus && skokActive", "args": { "char": "g" } },
+      { "command": "skok.char", "key": "h", "when": "editorTextFocus && skokActive", "args": { "char": "h" } },
+      { "command": "skok.char", "key": "i", "when": "editorTextFocus && skokActive", "args": { "char": "i" } },
+      { "command": "skok.char", "key": "j", "when": "editorTextFocus && skokActive", "args": { "char": "j" } },
+      { "command": "skok.char", "key": "k", "when": "editorTextFocus && skokActive", "args": { "char": "k" } },
+      { "command": "skok.char", "key": "l", "when": "editorTextFocus && skokActive", "args": { "char": "l" } },
+      { "command": "skok.char", "key": "m", "when": "editorTextFocus && skokActive", "args": { "char": "m" } },
+      { "command": "skok.char", "key": "n", "when": "editorTextFocus && skokActive", "args": { "char": "n" } },
+      { "command": "skok.char", "key": "o", "when": "editorTextFocus && skokActive", "args": { "char": "o" } },
+      { "command": "skok.char", "key": "p", "when": "editorTextFocus && skokActive", "args": { "char": "p" } },
+      { "command": "skok.char", "key": "q", "when": "editorTextFocus && skokActive", "args": { "char": "q" } },
+      { "command": "skok.char", "key": "r", "when": "editorTextFocus && skokActive", "args": { "char": "r" } },
+      { "command": "skok.char", "key": "s", "when": "editorTextFocus && skokActive", "args": { "char": "s" } },
+      { "command": "skok.char", "key": "t", "when": "editorTextFocus && skokActive", "args": { "char": "t" } },
+      { "command": "skok.char", "key": "u", "when": "editorTextFocus && skokActive", "args": { "char": "u" } },
+      { "command": "skok.char", "key": "v", "when": "editorTextFocus && skokActive", "args": { "char": "v" } },
+      { "command": "skok.char", "key": "w", "when": "editorTextFocus && skokActive", "args": { "char": "w" } },
+      { "command": "skok.char", "key": "x", "when": "editorTextFocus && skokActive", "args": { "char": "x" } },
+      { "command": "skok.char", "key": "y", "when": "editorTextFocus && skokActive", "args": { "char": "y" } },
+      { "command": "skok.char", "key": "z", "when": "editorTextFocus && skokActive", "args": { "char": "z" } }
+    ],
+    "configuration": {
+      "title": "Skok",
+      "properties": {
+        "skok.labels": {
+          "type": "string",
+          "default": "asdghklqwertyuiopzxcvbnmfj",
+          "description": "Characters used for generating jump labels (order matters)"
+        },
+        "skok.labelBackground": {
+          "type": "string",
+          "default": "#ff007c",
+          "description": "Background color for jump labels"
+        },
+        "skok.labelForeground": {
+          "type": "string",
+          "default": "#ffffff",
+          "description": "Foreground color for jump labels"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.74.0",
+    "@types/node": "^18.0.0",
+    "typescript": "^5.0.0"
+  }
+}
